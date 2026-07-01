@@ -1,0 +1,23 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply to staging
+        run: echo "terraform apply against staging — wire up real Azure creds on go-live day"
+
+  deploy-production:
+    needs: deploy-staging
+    runs-on: ubuntu-latest
+    environment: production # <- this line is what triggers the required-reviewer gate
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply to production
+        run: echo "terraform apply against production"
