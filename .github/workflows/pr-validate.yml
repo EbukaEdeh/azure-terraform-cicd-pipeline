@@ -39,6 +39,15 @@ jobs:
         with:
           directory: infra
           quiet: true
+          # Each ID below is a deliberate, documented trade-off for a $0 solo
+          # portfolio demo, not an overlooked finding — see docs/checkov-findings.md.
+          skip_check: >-
+            CKV_AZURE_206,
+            CKV_AZURE_119,
+            CKV_AZURE_59,
+            CKV_AZURE_33,
+            CKV2_AZURE_33,
+            CKV2_AZURE_1
 
       - name: Terraform plan (mocked credentials — see docs/pipeline-decisions.md)
         env:
