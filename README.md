@@ -196,3 +196,20 @@ Shows you know ownership/review-routing exists as a concept even solo.
    `terraform destroy` (Project 1's README covers this) before the day ends.
 4. Revoke/delete the service principal if you don't plan to reuse it immediately —
    cheap security hygiene that's worth one sentence in the README.
+
+## What I'd do differently with a real budget/team
+
+- Require 2 approving reviews on `production` instead of 1, and pull the reviewer
+  from a different team than whoever authored the change — a solo required-reviewer
+  gate proves the mechanism works, not real separation of duties.
+- Add a required status check tying `main`'s branch protection directly to the
+  `validate` job, rather than relying on the PR review step alone to catch a bad
+  merge (this repo enables it as soon as the check has run once).
+- Use OIDC federated credentials instead of a long-lived `ARM_CLIENT_SECRET` GitHub
+  secret, removing a static credential from the pipeline entirely.
+- Run `staging` and `production` as separate Terraform state files / workspaces
+  instead of the same root module targeting different var files, so a bad staging
+  apply structurally cannot touch production state.
+- Add a scheduled `terraform plan` drift-detection workflow, so infrastructure
+  changes made outside the pipeline (a manual portal click) get flagged instead of
+  silently diverging from the repo.
