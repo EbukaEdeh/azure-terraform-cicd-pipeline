@@ -29,8 +29,10 @@ flowchart LR
 
 ## Repo structure
 
+GitHub repo name: **azure-terraform-cicd-pipeline**
+
 ```
-project-3-cicd-pipeline/
+azure-terraform-cicd-pipeline/
 ├── .github/
 │   ├── workflows/
 │   │   ├── pr-validate.yml       # runs on every PR
